@@ -1,0 +1,5 @@
+{
+  "name": "Montagem de Bottons V1",
+  "description": "An application to intelligently pack multiple images of various sizes into predefined spaces, optimizing for the maximum number of images per area and automatically creating new spaces for overflow.",
+  "requestFramePermissions": []
+}

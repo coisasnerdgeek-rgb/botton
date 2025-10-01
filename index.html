@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estúdio de Empacotamento de Imagens</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+      
+      /* CSS Variables for Theming */
+      :root {
+        --color-bg-rgb: 241 245 249; /* slate-100 */
+        --color-surface-rgb: 255 255 255;
+        --color-muted-rgb: 226 232 240; /* slate-200 */
+        --color-subtle-rgb: 100 116 139; /* slate-500 */
+        --color-text-rgb: 30 41 59; /* slate-800 */
+        --color-purple-rgb: 168 85 247;
+      }
+      .dark {
+        --color-bg-rgb: 15 23 42;
+        --color-surface-rgb: 30 41 59;
+        --color-muted-rgb: 51 65 85;
+        --color-subtle-rgb: 100 116 139;
+        --color-text-rgb: 226 232 240;
+      }
+      
+      /* Custom scrollbar for a more modern look */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgb(var(--color-surface-rgb));
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: rgb(var(--color-subtle-rgb));
+        border-radius: 10px;
+        border: 2px solid rgb(var(--color-surface-rgb));
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: rgb(var(--color-muted-rgb));
+      }
+      
+      /* Hide number input spinners on specific inputs */
+      .no-spinners::-webkit-inner-spin-button, 
+      .no-spinners::-webkit-outer-spin-button { 
+        -webkit-appearance: none; 
+        margin: 0; 
+      }
+      .no-spinners {
+        -moz-appearance: textfield;
+      }
+
+      /* Utility to hide scrollbar but keep functionality */
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+
+      @keyframes pulse-glow {
+        0%, 100% {
+          box-shadow: 0 0 8px 0px rgba(var(--color-purple-rgb), 0.5);
+        }
+        50% {
+          box-shadow: 0 0 16px 4px rgba(var(--color-purple-rgb), 0.7);
+        }
+      }
+      .group:hover .pulsate-glow {
+        animation: pulse-glow 2s ease-in-out infinite;
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'brand-bg': 'rgb(var(--color-bg-rgb) / <alpha-value>)',
+              'brand-surface': 'rgb(var(--color-surface-rgb) / <alpha-value>)',
+              'brand-muted': 'rgb(var(--color-muted-rgb) / <alpha-value>)',
+              'brand-subtle': 'rgb(var(--color-subtle-rgb) / <alpha-value>)',
+              'brand-text': 'rgb(var(--color-text-rgb) / <alpha-value>)',
+              'brand-accent': '#38bdf8',
+              'brand-accent-hover': '#7dd3fc',
+              'brand-purple': '#a855f7',
+            },
+            backdropBlur: {
+              'xl': '24px',
+            },
+          },
+        },
+      }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-brand-bg text-brand-text font-sans transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
